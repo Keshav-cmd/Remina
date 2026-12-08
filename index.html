@@ -10,7 +10,6 @@
   <link rel="stylesheet" href="styles.css">
   <script>try{var t=localStorage.getItem('remina.theme.v1');if(t){document.documentElement.dataset.theme=t;}var m=document.querySelector('meta[name="theme-color"]');if(m){m.content=({editorial:'#f9f7f2',frost:'#eef3ee',obsidian:'#131316'})[t||'']||'#f9f7f2';}}catch(e){}</script>
   <script src="app.js" defer></script>
-  <meta name="google-site-verification" content="G2Mq0JFbmAhnSxU1XW5_DUnza62xkz4mHspm_uOIue4" />
 </head>
 <body>
   <svg class="icon-definitions" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -37,6 +36,9 @@
     <symbol id="i-note" viewBox="0 0 24 24"><path d="M6 3.5h9l3 3v14H6zM15 3.5v4h3M9 11h6M9 14.5h6M9 18h4"/></symbol>
     <symbol id="i-filter" viewBox="0 0 24 24"><path d="M4 6h16M7 12h10M10 18h4"/></symbol>
     <symbol id="i-palette" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.6-.9 1.2-1.7-.4-.8.1-1.8 1.1-1.8H17a4 4 0 0 0 4-4c0-4.4-4-7.5-9-7.5Z"/><circle cx="7.8" cy="11.8" r="1.1"/><circle cx="10.4" cy="7.6" r="1.1"/><circle cx="14.8" cy="7.4" r="1.1"/><circle cx="16.9" cy="11.3" r="1.1"/></symbol>
+    <symbol id="i-gear" viewBox="0 0 24 24"><path d="M4 7h9M17.5 7H20M4 17h3.5M12 17h8"/><circle cx="15.2" cy="7" r="2.2"/><circle cx="9.8" cy="17" r="2.2"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 19.5h14"/></symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 15V4M7.5 8.5 12 4l4.5 4.5M5 19.5h14"/></symbol>
   </svg>
 
   <div class="app-shell">
@@ -96,12 +98,14 @@
         <div class="topbar-actions">
           <span class="storage-label" id="storageLabel"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> Saved</span>
           <button class="help-button" data-action="guide" aria-label="Learn how Remina works">?</button>
+          <button class="help-button" data-action="settings" aria-label="Open settings"><svg class="icon" aria-hidden="true"><use href="#i-gear"/></svg></button>
           <button class="help-button" data-action="theme" aria-label="Choose a theme"><svg class="icon" aria-hidden="true"><use href="#i-palette"/></svg></button>
           <button class="top-avatar" type="button" data-action="edit-name" title="Edit your name" aria-label="Edit your name" id="topAvatar">Y</button>
         </div>
       </header>
 
       <main class="content">
+        <div class="due-banner" id="dueBanner" hidden></div>
         <div class="page-heading">
           <div>
             <div class="eyebrow"><svg class="icon" aria-hidden="true"><use href="#i-sparkle"/></svg> A LITTLE EACH DAY</div>
